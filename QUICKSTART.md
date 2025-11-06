@@ -94,7 +94,7 @@ curl -X POST http://localhost:8080/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "email": "admin@medmon.com",
-    "password": "Admin123!",
+    "password": "te",
     "full_name": "System Administrator",
     "role": "superadmin",
     "organization": "MediaMonitoring"

@@ -26,5 +26,5 @@ func ParseDate(s string) (time.Time, error) {
 
 // GetMonthIndexPattern returns elasticsearch index pattern for given year-month
 func GetMonthIndexPattern(prefix string, year int, month int) string {
-	return fmt.Sprintf("%s-%d-%02d", prefix, year, month)
+	return fmt.Sprintf("%s-*", prefix)
 }

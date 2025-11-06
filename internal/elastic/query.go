@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
-	"time"
 )
 
 type Service interface {
@@ -405,12 +404,9 @@ func (s *service) buildBaseQuery(startDate, endDate, keyword string) map[string]
 }
 
 func (s *service) getIndexPattern() string {
-	now := time.Now()
-	// Search in current and previous 2 months
 	indices := []string{}
 	for i := 0; i < 3; i++ {
-		date := now.AddDate(0, -i, 0)
-		index := fmt.Sprintf("%s-%d-%02d", s.client.GetIndexPrefix(), date.Year(), date.Month())
+		index := fmt.Sprintf("%s-*", s.client.GetIndexPrefix())
 		indices = append(indices, index)
 	}
 	return strings.Join(indices, ",")
